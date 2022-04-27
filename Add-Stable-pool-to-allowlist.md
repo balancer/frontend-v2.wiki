@@ -1,4 +1,4 @@
-# Add Stable pool to allow-list
+# Add Stable pool to allowlist
 1. `git checkout master`
 2. `git pull && git checkout -B hotfix/allowlist-my-pool` (replace `my-pool` with the name of your pool)
 3. Add your pool ID to the relevant network allowlist: [Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L125-L132), [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L205-L215) or [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L268-L274)
