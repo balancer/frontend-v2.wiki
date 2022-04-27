@@ -1,4 +1,7 @@
-# How to do a Hotfix release
+# How-tos
+A collection of guides for specific types of contributions.
+
+## How to do a Hotfix release
 A hotfix release is a release straight to the `master` branch and therefore an immediate deployment to the production apps. Hotfixes are for when something needs to go live before the next weekly release cycle which happens every week on a Monday.
 
 To perform a hotfix, follow this process:
