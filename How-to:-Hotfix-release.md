@@ -12,6 +12,6 @@ To perform a hotfix, follow this process:
 1. Once approved, merge your PR with `master`.
 1. Create a new PR with your hotfix branch but now set the base (the branch you want to merge into) to `develop`.
 1. After approvals, merge your hotfix into `develop`.
-1. Draft a new release setting the release version and title of the release to the version number you set in step 4.
+1. Draft a [new release](https://github.com/balancer-labs/frontend-v2/releases/new) setting the release version and title of the release to the version number you set in step 4.
 1. Add a description for your hotfix that is similar in structure to previous hotfix releases.
 1. Publish your release.
