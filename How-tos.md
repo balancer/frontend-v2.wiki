@@ -30,7 +30,7 @@ To perform a hotfix, follow this process:
 
 If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
 
-# Add a new voting gauge to veBAL voting list
+# Add a new voting gauge
 1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). If you are a core contributor follow the [hotfix release process](https://github.com/balancer-labs/frontend-v2/wiki/How-tos#hotfix-release).
 1. Add the pool ID and network to the appropriate array in `voting-gauge-pools.ts` ([Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/voting-gauge-pools.ts#L8-L165), [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/voting-gauge-pools.ts#L182-L239) & [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/voting-gauge-pools.ts#L241-L318))
 1. Add a `POOLS_API_URL` variable to [.env.development](https://github.com/balancer-labs/frontend-v2/blob/develop/.env.development) (ask a core member for this URL).
