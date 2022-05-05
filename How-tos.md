@@ -19,14 +19,28 @@ To perform a hotfix, follow this process:
 1. Publish your release.
 
 # Add Stable pool to allowlist
-1. `git checkout master`
-2. `git pull && git checkout -B hotfix/allowlist-my-pool` (replace `my-pool` with the name of your pool)
-3. Add your pool ID to the relevant network allowlist: [Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L125-L132), [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L205-L215) or [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L268-L274)
-4. Stage & commit that change: `git commit -m "Add my stable pool to allowlist"`
-5. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to x.x.2
-6. Run npm install: `npm install`
-7. Stage & commit the version update: `git commit -m "Bump version"`
-8. Push your branch to github and create a PR.
-7. Request a review from a couple of core team members.
+1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). If you are a core contributor follow the [hotfix release process](https://github.com/balancer-labs/frontend-v2/wiki/How-tos#hotfix-release).
+1. Add your pool ID to the relevant network allowlist: [Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L125-L132), [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L205-L215) or [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L268-L274)
+1. Stage & commit that change: `git commit -m "Add my stable pool to allowlist"`
+1. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to x.x.2
+1. Run npm install: `npm install`
+1. Stage & commit the version update: `git commit -m "Bump version"`
+1. Push your branch to github and create a PR.
+1. Request a review from a couple of core team members.
+
+If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
+
+# Add a new voting gauge to veBAL voting list
+1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). If you are a core contributor follow the [hotfix release process](https://github.com/balancer-labs/frontend-v2/wiki/How-tos#hotfix-release).
+1. Add the pool ID and network to the appropriate array in `voting-gauge-pools.ts` ([Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/voting-gauge-pools.ts#L8-L165), [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/voting-gauge-pools.ts#L182-L239) & [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/voting-gauge-pools.ts#L241-L318))
+1. Add a `POOLS_API_URL` variable to [.env.development](https://github.com/balancer-labs/frontend-v2/blob/develop/.env.development) (ask a core member for this URL).
+1. Run the voting gauge generation script: `npm run generate:voting-gauges`
+1. Add the pool ID to the relevant stakable allowlist array: [Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L151-L193), [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L237-L259) or [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L296-L313)
+1. Stage & commit these changes: `git commit -m "Update voting gauge list"` (please avoid staging your change to `.env.development`)
+1. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to x.x.2
+1. Run npm install: `npm install`
+1. Stage & commit the version update: `git commit -m "Bump version"`
+1. Push your branch to github and create a PR.
+1. Request a review from a couple of core team member.
 
 If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
