@@ -63,3 +63,7 @@ If the PR looks good, a core team member will merge with the master branch and r
 1. Request a review from a couple of core team member.
 
 If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
+
+# Support a new network
+Reference PRs:
+- https://github.com/balancer-labs/frontend-v2/pull/1957
