@@ -11,9 +11,9 @@ To perform a full release, follow this process:
 1. Merge master into this branch (in case anything was merged into master that wasn't merged into develop).
 1. Make any changes or fixes required locally. Ensure all issues in this weeks testing document are addressed. 
 1. Stage & commit your changes: `git commit -am "Describe your change"`
-1. Increase the app's minor version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is X.1.5 then change to X.2.0
+1. Increase the app's minor version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3) to the same version as the branch. 
 1. Run npm install: `npm install`
-1. Stage & commit the version update: `git commit -am "Bump version"`
+1. Stage & commit the version update: `git commit -anm "Bump version"`
 1. Push your branch to github and create a PR with `master` as a title of `Release X.Y.Z` and a body of `Weekly Release`
 1. Wait for checks to pass and ask for approval. The version check currently always fails with a minor version bump so you can ignore that.
 1. Once approved, merge your PR with `master`.
