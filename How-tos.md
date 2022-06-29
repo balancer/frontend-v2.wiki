@@ -16,9 +16,9 @@ To perform a full release, follow this process:
 1. Stage & commit the version update: `git commit -anm "Bump version"`
 1. Push your branch to github and create a PR with `master` as a title of `Release X.Y.Z` and a body of `Weekly Release`
 1. Wait for checks to pass and ask for approval. The version check currently always fails with a minor version bump so you can ignore that.
-1. Once approved, merge your PR with `master`.
+1. Once approved, change the merge type to "Create a Merge commit" and then merge your PR with `master`. It needs to be a merge commit to keep master and develop in sync. 
 1. Create a new PR with your release branch but now set the base (the branch you want to merge into) to `develop`. Set the body of this PR to `Original: #XYZ` pointing to your last PR. 
-1. After approvals, merge your release into `develop`.
+1. After approvals, change the merge type to "Create a Merge commit" and merge your release into `develop`.
 1. Draft a [new release](https://github.com/balancer-labs/frontend-v2/releases/new) setting the release version and title of the release to the version number you set in step 4 (make sure to set the release target as `master`).
 1. Add a description for your release that is similar in structure to previous full releases.
 1. Publish your release.
