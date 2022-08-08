@@ -87,10 +87,7 @@ Reference PR:
 
 4. Update composables:
 - src/composables/useBlockative.ts - add to `const SUPPORTED_NETWORKS`
-- src/composables/useNetwork.ts
--> add const `is<Network>`
--> add to `function networkFor`
--> add to `function subdomainFor`
+- src/composables/useNetwork.ts (add const `is<Network>`, add to `function networkFor`, add to `function subdomainFor`)
 - src/composables/usePoolWarninig.ts - add to `const POOL_ISSUES`
 - src/composables/useSnapshots.ts - add to `function blockTime`
 - src/composables/useVeBAL.ts - check if veBal supported on new network
