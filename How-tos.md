@@ -67,5 +67,48 @@ If the PR looks good, a core team member will merge with the master branch and r
 If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
 
 # Support a new network
-Reference PRs:
+Reference PR:
 - https://github.com/balancer-labs/frontend-v2/pull/1957
+
+1. Update basic information:
+README.md - add in "Available networks:"
+src/assets/images/icons/networks/ - add network svg icon
+
+2. Create json file with network data
+src/lib/config/<network-name>.json - add network information
+
+3. Update constants:
+src/contants/initialTokens.json - add network id
+src/constants/pools.ts - add network pools information (`POOLS_<NETWORK_NAME>`)
+src/constants/tokenlists.ts - add tokenlist urls
+src/constants/tokens.ts - add tokens information
+src/constants/voting-gauges.ts - add voting gauge information
+src/constants/voting-gauge-pools.ts - add voting gauge pool information
+
+4. Update composables:
+src/composables/useBlockative.ts - add to `const SUPPORTED_NETWORKS`
+src/composables/useNetwork.ts
+- add const `is<Network>`
+- add to `function networkFor`
+- add to `function subdomainFor`
+src/composables/usePoolWarninig.ts - add to `const POOL_ISSUES`
+src/composables/useSnapshots.ts - add to `function blockTime`
+src/composables/useVeBAL.ts - check if veBal supported on new network
+src/composables/useBotingGauges.ts - add to `const _votingGauges`
+
+5. Update services and scripts:
+src/services/web3/useWeb3.ts - add `const is<Network-name>`
+src/services/coingecko/coingecko.service.ts - add to `const getNativeAssetId` and `const getPlatformId`
+src/services/balancer/gauge/gauge-controller.decorator.ts - check `private getNetwork`
+src/lib/scripts/voting-gauge.generator.ts - add to `function getTrustWalletAssetsURI` and check `function getGaugeAddress`
+
+6. Update other config files:
+src/lib/balancer.sdk.ts  - add to `const network`
+src/lib/config/index.ts - add to `const config`
+src/plugins/sentry.ts - add to `const networkMap`
+
+7. Update vue components:
+src/components/cards/TradeCard/TradeRoute.vue - add to `const prefixMap`
+
+8. Set up Vercel domain and deployments.
+
