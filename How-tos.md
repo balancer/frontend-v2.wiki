@@ -71,6 +71,18 @@ If the PR looks good, a core team member will merge with the master branch and r
 # Support a new network
 Reference PR: https://github.com/balancer-labs/frontend-v2/pull/1957
 
+### Required information before starting
+- chainId, name, token data
+- explorer url, name
+- RPC url
+- subgraph urls
+- contract addresses
+- pool, gauge and tokenlists
+
+### Update external repositories:
+- balancer-labs/balancer-sor - addresses, consts, etc.
+- balancer-labs/balancer-sdk - network type, pools, tokens, etc.
+
 ### Update basic information:
 - README.md - add in "Available networks:"
 - src/assets/images/icons/networks/ - add network svg icon
@@ -85,6 +97,7 @@ Reference PR: https://github.com/balancer-labs/frontend-v2/pull/1957
 - src/constants/tokens.ts - add tokens information
 - src/constants/voting-gauges.ts - add voting gauge information
 - src/constants/voting-gauge-pools.ts - add voting gauge pool information
+- src/constants/rateProviders.ts - allowed rate providers
 
 ### Update composables:
 - src/composables/useBlockative.ts - add to `const SUPPORTED_NETWORKS`
@@ -96,9 +109,11 @@ Reference PR: https://github.com/balancer-labs/frontend-v2/pull/1957
 
 ### Update services and scripts:
 - src/services/web3/useWeb3.ts - add `const is<Network-name>`
+- src/services/web3/web3.plugin.ts - networkMap
 - src/services/coingecko/coingecko.service.ts - add to `const getNativeAssetId` and `const getPlatformId`
 - src/services/balancer/gauge/gauge-controller.decorator.ts - check `private getNetwork`
 - src/lib/scripts/voting-gauge.generator.ts - add to `function getTrustWalletAssetsURI` and check `function getGaugeAddress`
+- src/services/gas-price/gas-price.service.ts - gas price provider
 
 ### Update other config files:
 - src/lib/balancer.sdk.ts  - add to `const network`
@@ -107,6 +122,7 @@ Reference PR: https://github.com/balancer-labs/frontend-v2/pull/1957
 
 ### Update vue components:
 - src/components/cards/TradeCard/TradeRoute.vue - add to `const prefixMap`
+- src/components/navs/AppNav/AppNavNetworkSelect.vue
 
 ### Set up Vercel domain and deployments.
 https://vercel.com/balancer
