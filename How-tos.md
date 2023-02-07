@@ -123,6 +123,7 @@ Reference PR: https://github.com/balancer-labs/frontend-v2/pull/1957
 ### Update vue components:
 - src/components/cards/TradeCard/TradeRoute.vue - add to `const prefixMap`
 - src/components/navs/AppNav/AppNavNetworkSelect.vue
+- src/components/links/BridgeLink.vue
 
 ### Set up Vercel domain and deployments.
 https://vercel.com/balancer
