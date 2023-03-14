@@ -4,7 +4,6 @@ A collection of guides for specific types of contributions.
 A full release is a release that syncs `develop` with `master`. Full releases typically happen on a weekly release cycle which happens every  Monday.
 
 To perform a full release, follow this process:
-1. Check #testing-standup channel in discord for this weeks document, posted by zekraken at the end of the weekend.
 1. Make sure you have the latest changes on `develop`: `git checkout develop && git pull`
 1. Determine what the next version should be. It should usually be a minor version bump. So if the version is currently 1.2.4 the next version should be 1.3.0 etc.
 1. Branch off `develop`: `git checkout -b release/X.X.X`
