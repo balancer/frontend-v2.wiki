@@ -40,17 +40,26 @@ To perform a hotfix, follow this process:
 1. Add a description for your hotfix that is similar in structure to previous hotfix releases.
 1. Publish your release.
 
-# Add Stable pool to allowlist
-1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). If you are a core contributor follow the [hotfix release process](https://github.com/balancer-labs/frontend-v2/wiki/How-tos#hotfix-release).
-1. Add your pool ID to the relevant network allowlist: [Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L125-L132), [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L205-L215) or [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L268-L274)
-1. Stage & commit that change: `git commit -m "Add my stable pool to allowlist"`
+# Add a new pool
+Once a pool has been created there are two steps required to allow liquidity provision through the Balancer UI.
+1. Add the pool ID to the frontend allowlist.
+1. Add the pool tokens to the balancer Tokenlist that are not already included.
+
+## Add pool ID to allowlist
+1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). Make sure to branch off the `master` branch.
+1. Add your pool ID to the relevant network allowlist, e.g. `src/lib/config/mainnet/pools.ts` In `pools.ts` there are separate allowlists for Stable and Weighted pools, for example, if your pool is a Weighed pool add your ID to the `Weighted.Allowlist` array.
+1. Commit those changes.
 1. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to x.x.2
 1. Run npm install: `npm install`
 1. Stage & commit the version update: `git commit -m "Bump version"`
 1. Push your branch to github and create a PR.
 1. Request a review from a couple of core team members.
 
-If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
+## Add tokens to Tokenlist
+1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) on our [Tokenlists](https://github.com/balancer/tokenlists) repo.
+1. Add the token address to the relevant network array in `src/tokenlists/balancer/tokens.ts`
+1. Push your branch to github and create a PR.
+1. Request a review from a couple of core team members.
 
 # Add a new voting gauge
 1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). If you are a core contributor follow the [hotfix release process](https://github.com/balancer-labs/frontend-v2/wiki/How-tos#hotfix-release).
@@ -66,63 +75,3 @@ If the PR looks good, a core team member will merge with the master branch and r
 1. Request a review from a couple of core team member.
 
 If the PR looks good, a core team member will merge with the master branch and run through the hotfix release process.
-
-# Support a new network
-Reference PR: https://github.com/balancer-labs/frontend-v2/pull/1957
-
-### Required information before starting
-- chainId, name, token data
-- explorer url, name
-- RPC url
-- subgraph urls
-- contract addresses
-- pool, gauge and tokenlists
-
-### Update external repositories:
-- balancer-labs/balancer-sor - addresses, consts, etc.
-- balancer-labs/balancer-sdk - network type, pools, tokens, etc.
-
-### Update basic information:
-- README.md - add in "Available networks:"
-- src/assets/images/icons/networks/ - add network svg icon
-
-### Create json file with network data
-- src/lib/config/<network-name>.json - add network information
-
-### Update constants:
-- src/contants/initialTokens.json - add network id
-- src/constants/pools.ts - add network pools information (`POOLS_<NETWORK_NAME>`)
-- src/constants/tokenlists.ts - add tokenlist urls
-- src/constants/tokens.ts - add tokens information
-- src/constants/voting-gauges.ts - add voting gauge information
-- src/constants/voting-gauge-pools.ts - add voting gauge pool information
-- src/constants/rateProviders.ts - allowed rate providers
-
-### Update composables:
-- src/composables/useBlockative.ts - add to `const SUPPORTED_NETWORKS`
-- src/composables/useNetwork.ts (add const `is<Network>`, add to `function networkFor`, add to `function subdomainFor`)
-- src/composables/usePoolWarninig.ts - add to `const POOL_ISSUES`
-- src/composables/useSnapshots.ts - add to `function blockTime`
-- src/composables/useVeBAL.ts - check if veBal supported on new network
-- src/composables/useBotingGauges.ts - add to `const _votingGauges`
-
-### Update services and scripts:
-- src/services/web3/useWeb3.ts - add `const is<Network-name>`
-- src/services/web3/web3.plugin.ts - networkMap
-- src/services/coingecko/coingecko.service.ts - add to `const getNativeAssetId` and `const getPlatformId`
-- src/services/balancer/gauge/gauge-controller.decorator.ts - check `private getNetwork`
-- src/lib/scripts/voting-gauge.generator.ts - add to `function getTrustWalletAssetsURI` and check `function getGaugeAddress`
-- src/services/gas-price/gas-price.service.ts - gas price provider
-
-### Update other config files:
-- src/lib/balancer.sdk.ts  - add to `const network`
-- src/lib/config/index.ts - add to `const config`
-- src/plugins/sentry.ts - add to `const networkMap`
-
-### Update vue components:
-- src/components/cards/TradeCard/TradeRoute.vue - add to `const prefixMap`
-- src/components/navs/AppNav/AppNavNetworkSelect.vue
-- src/components/links/BridgeLink.vue
-
-### Set up Vercel domain and deployments.
-https://vercel.com/balancer
