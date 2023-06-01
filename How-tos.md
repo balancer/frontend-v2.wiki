@@ -29,14 +29,11 @@ To perform a hotfix, follow this process:
 1. Branch off `master`: `git checkout -b hotfix/title-of-fix`
 1. Make your changes locally.
 1. Stage & commit your changes: `git add -A && git commit -m "Describe your change"`
-1. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to X.X.2
-1. Run npm install: `npm install`
-1. Stage & commit the version update: `git add -A && git commit -m "Bump version"`
-1. Push your branch to github and create a PR.
+1. Push your branch to Github and create a PR.
 1. Once approved, merge your PR with `master`.
 1. Create a new PR with your hotfix branch but now set the base (the branch you want to merge into) to `develop`.
 1. After approvals, merge your hotfix into `develop`.
-1. Draft a [new release](https://github.com/balancer-labs/frontend-v2/releases/new) setting the release version and title of the release to the version number you set in step 4 (make sure to set the release target as `master`).
+1. Draft a [new release](https://github.com/balancer-labs/frontend-v2/releases/new) setting the release version and title of the release to the latest version number.
 1. Add a description for your hotfix that is similar in structure to previous hotfix releases.
 1. Publish your release.
 
@@ -49,9 +46,6 @@ Once a pool has been created there are two steps required to allow liquidity pro
 1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). Make sure to branch off the `master` branch.
 1. Add your pool ID to the relevant network allowlist, e.g. `src/lib/config/mainnet/pools.ts` In `pools.ts` there are separate allowlists for Stable and Weighted pools, for example, if your pool is a Weighed pool add your ID to the `Weighted.Allowlist` array.
 1. Commit those changes.
-1. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to x.x.2
-1. Run npm install: `npm install`
-1. Stage & commit the version update: `git commit -m "Bump version"`
 1. Push your branch to github and create a PR.
 1. Request a review from a couple of core team members.
 
@@ -68,9 +62,6 @@ Once a pool has been created there are two steps required to allow liquidity pro
 1. Run the voting gauge generation script: `npm run generate:voting-gauges`
 1. Add the pool ID to the relevant stakable allowlist array: [Mainnet](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L151-L193), [Polygon](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L237-L259) or [Arbitrum](https://github.com/balancer-labs/frontend-v2/blob/develop/src/constants/pools.ts#L296-L313)
 1. Stage & commit these changes: `git commit -m "Update voting gauge list"` (please avoid staging your change to `.env.development`)
-1. Increase the app's patch version in [package.json](https://github.com/balancer-labs/frontend-v2/blob/develop/package.json#L3). e.g. If the version is x.x.1 then change to x.x.2
-1. Run npm install: `npm install`
-1. Stage & commit the version update: `git commit -m "Bump version"`
 1. Push your branch to github and create a PR.
 1. Request a review from a couple of core team member.
 
