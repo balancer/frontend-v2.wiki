@@ -45,7 +45,7 @@ Once a pool has been created there are two steps required to allow liquidity pro
 
 ## Add pool ID to allowlist
 1. If you're not a core repo contributor, [create a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). Make sure to branch off the `master` branch.
-1. Add your pool ID to the relevant network allowlist, e.g. `src/lib/config/mainnet/pools.ts` In `pools.ts` there are separate allowlists for Stable and Weighted pools, for example, if your pool is a Weighed pool add your ID to the `Weighted.Allowlist` array.
+1. Add your pool ID to the relevant network allowlist, e.g. `src/lib/config/mainnet/pools.ts` In `pools.ts` there are separate allowlists for Stable and Weighted pools, for example, if your pool is a Weighted pool add your ID to the `Weighted.Allowlist` array.
 1. Commit those changes.
 1. Push your branch to github and create a PR.
 1. Request a review from a couple of core team members.
