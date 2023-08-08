@@ -38,7 +38,8 @@ To perform a hotfix, follow this process:
 1. Publish your release.
 
 # Add a new pool
-Once a pool has been created there are two steps required to allow liquidity provision through the Balancer UI.
+Once a pool has been created there are two steps required to allow liquidity provision through the Balancer UI. In most cases pool creation triggers an automatic review/whitelist process. If this is a new pool, you could try waiting 4-8 hours before going through the process of creating whitelist PR yourself. The steps below may be followed to create a manual request to integrate tokens into the UI. We are also very open to helping with token/pool integrations on our [Discord](https://discord.balancer.fi/).
+
 1. Add the pool ID to the frontend allowlist.
 1. Add the pool tokens to the balancer Tokenlist that are not already included.
 
